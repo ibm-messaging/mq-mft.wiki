@@ -4,8 +4,8 @@ IBM MQ Managed File Transfer (MFT) transfers files between systems in a managed 
 
 Agents are the key components of IBM MQ Managed File Transfer which transfer files from one point to another point over IBM MQ network.
 
-The diagram shows a simple IBM MQ Managed File Transfer topology. There are two agents, each connect to their own agent queue manager in an IBM MQ network. A file is transferred from the agent on the one side of the diagram, through the IBM MQ network, to the agent on the other side of the diagram. 
-
+The diagram below shows a simple IBM MQ Managed File Transfer topology. There are two agents, each connect to their own agent queue manager in an IBM MQ network. A file is transferred from the agent on the one side of the diagram, through the IBM MQ network, to the agent on the other side of the diagram. 
+[[images/hub_spoke.png]]
 Apart from agent queue managers, there are two other queue managers in the network, the coordination queue manager and a command queue manager. Applications and tools like MQExplorer connect to these queue managers to configure, administer, operate, and log IBM MQ Managed File Transfer activity in the IBM MQ network.
 
 In a typical MFT setup, agents connect to their own queue manager, either in server bindings or client bindings mode. Due to security concerns/constraints, agents do not directly connect to the coordination queue manager. Agents are allowed connect to the coordination queue manager via their agent queue manager. The communication between agent queue managers and the coordination queue manager will often be trusted and secure. In fact the only time when agents directly connect to coordination queue manager if the coordination queue manager also happens to be one of the agent queue managers.
