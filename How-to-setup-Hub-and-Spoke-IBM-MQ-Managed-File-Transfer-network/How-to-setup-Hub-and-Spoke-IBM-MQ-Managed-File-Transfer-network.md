@@ -151,9 +151,11 @@ and issue the following commands
 
 `END`
 
+This ends the IBM MQ Queue Manager network setup. 
+
 #### Setup IBM MQ Managed File Transfer
 
-This ends the IBM MQ Queue Manager network setup. Now it's time to setup IBM MQ Managed File Transfer. As described above `QMCORD` will be coordination queue manager and `MQSRC` and `QMDEST` will be agent queue managers as well as command queue managers.
+Now it's time to setup IBM MQ Managed File Transfer. As described above `QMCORD` will be coordination queue manager and `MQSRC` and `QMDEST` will be agent queue managers as well as command queue managers.
 
 ##### Setup QMCORD as coordination queue manager.
 
@@ -193,9 +195,9 @@ Create an agent, `DEST_AGENT` on machine 3
 
 This ends the setting up of queue manager topology and agents.
 
-### Test the setup
+#### Test the setup
 
-Test the setup by initiating file transfer.
+Test the setup by initiating file transfer by running the following command on machine 2. Check if the `destfile` is created on machine 3.
 
 `fteCreateTransfer -sa SRC_AGENT -sm QMSRC -da DEST_AGENT -dm QMDEST -de overwrite -df "c:\temp\destfile.txt" "C:\temp\sourcefile.txt"`
 
