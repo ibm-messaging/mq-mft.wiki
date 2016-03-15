@@ -40,11 +40,12 @@ Run the commands below on machine 2 to create and start queue manager QMSRC.
 `strmqm QMSRC`
 
 Run the commands below on machine 2 to create and start queue manager QMDEST.
+
 `crtmqm QMDEST`
 
 `strmqm QMDEST`
 
-### Configure QMCORD
+#### Configure QMCORD
 
 On machine 1 run MQSC console. 
 
@@ -68,9 +69,9 @@ Issue following commands in MQSC console
 
 `DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(RCVR) REPLACE`
 
-'END'
+`END`
 
-### Configure QMSRC
+#### Configure QMSRC
 
 On machine 2 start MQSC console
 
@@ -90,7 +91,9 @@ Issue the following commands in MQSC console
 
 `DEFINE QR(QMDEST) RQMNAME(QMDEST) XMITQ(QMCORD) REPLACE`
 
-'END'
+`END`
+
+#### Configure QMDEST
 
 On machine 3 start MQSC console
 
@@ -110,9 +113,9 @@ Issue the following commands in MQSC console
 
 `DEFINE QR(QMSRC) RQMNAME(QMSRC) XMITQ(QMCORD) REPLACE`
 
-'END'
+`END`
 
-### Start queue manager channels
+#### Start queue manager channels
 
 After completing the queue managers, start the channels to establish connection between the queue managers.
 
