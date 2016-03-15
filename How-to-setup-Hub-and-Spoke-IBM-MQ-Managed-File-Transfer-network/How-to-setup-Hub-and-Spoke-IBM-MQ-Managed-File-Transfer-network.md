@@ -16,13 +16,139 @@ The setup uses three machines with machine 1 hosting coordination queue manager 
 
 ## Setup queue manager topolgy
 In this setup there are three queue managers:
+
 QMCORD - The coordination queue manager on machine 1
+
 QMSRC  - Agent queue manager on machine 2
+
 QMDEST - Agent queue manager on machine 3
 
 The agent queue managers also act as command queue managers.
 
 ### Create queue managers
+
+Run the commands below on machine 1 to create and start queue manager QMCORD.
+
+`crtmqm QMCORD`
+
+`strmqm QMCORD`
+
+Run the commands below on machine 2 to create and start queue manager QMSRC.
+
+`crtmqm QMSRC`
+
+`strmqm QMSRC`
+
+Run the commands below on machine 2 to create and start queue manager QMDEST.
+`crtmqm QMDEST`
+
+`strmqm QMDEST`
+
+### Configure QMCORD
+
+On machine 1 run MQSC console. 
+
+`runmqsc QMCORD`
+
+Issue following commands in MQSC console
+
+`DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1414)`
+
+`START LISTENER(TCP_LISTENER)`
+
+`DEF QL(XMITQ_QMSRC) USAGE(XMITQ)`
+
+`DEF QL(XMITQ_QMDEST) USAGE(XMITQ)`
+
+`DEF CHANNEL(QMCORD_TO_QMSRC) CHLTYPE(SDR) CONNAME('localhost(1415)') XMITQ(XMITQ_QMSRC) REPLACE`
+
+`DEF CHANNEL(QMSRC_TO_QMCORD) CHLTYPE(RCVR) REPLACE`
+
+`DEF CHANNEL(QMCORD_TO_QMDEST) CHLTYPE(SDR) CONNAME('localhost(1416)') XMITQ(XMITQ_QMDEST) REPLACE`
+
+`DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(RCVR) REPLACE`
+
+'END'
+
+### Configure QMSRC
+
+On machine 2 start MQSC console
+
+`runmqsc QMCSRC`
+
+Issue the following commands in MQSC console
+
+`DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1415)`
+
+`START LISTENER(TCP_LISTENER)`
+
+`DEF QL(QMCORD) USAGE(XMITQ)`
+
+`DEF CHANNEL(QMSRC_TO_QMCORD) CHLTYPE(SDR) CONNAME('localhost(1414)') XMITQ(QMCORD) REPLACE`
+
+`DEF CHANNEL(QMCORD_TO_QMSRC) CHLTYPE(RCVR) REPLACE`
+
+`DEFINE QR(QMDEST) RQMNAME(QMDEST) XMITQ(QMCORD) REPLACE`
+
+'END'
+
+On machine 3 start MQSC console
+
+`runmqsc QMCDEST`
+
+Issue the following commands in MQSC console
+
+`DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1416)`
+
+`START LISTENER(TCP_LISTENER)`
+
+`DEF QL(QMCORD) USAGE(XMITQ)`
+
+`DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(SDR) CONNAME('localhost(1414)') XMITQ(QMCORD) REPLACE`
+
+`DEF CHANNEL(QMCORD_TO_QMDEST) CHLTYPE(RCVR) REPLACE`
+
+`DEFINE QR(QMSRC) RQMNAME(QMSRC) XMITQ(QMCORD) REPLACE`
+
+'END'
+
+### Start queue manager channels
+
+After completing the queue managers, start the channels to establish connection between the queue managers.
+
+On machine 1 start MQSC console again
+
+`runmqsc QMCORD`
+
+and issue the following commands
+
+`START CHANNEL(QMCORD_TO_QMDEST)`
+
+`START CHANNEL(QMCORD_TO_QMSRC)`
+
+`END`
+
+On machine 2 start MQSC console again
+
+`runmqsc QMSRC`
+
+and issue the following commands
+
+START CHANNEL(QMSRC_TO_QMCORD)
+
+`END`
+
+On machine 3 start MQSC console again
+
+`runmqsc QMDEST`
+
+and issue the following commands
+
+START CHANNEL(QMDEST_TO_QMCORD)
+
+`END`
+
+
 
 
 
