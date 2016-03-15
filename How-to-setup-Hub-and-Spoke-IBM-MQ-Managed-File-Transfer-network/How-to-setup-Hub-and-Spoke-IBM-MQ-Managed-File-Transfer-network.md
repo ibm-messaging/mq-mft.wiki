@@ -171,6 +171,8 @@ The agent on machine 2 needs to know the coordination queue manager. So run the 
 
 `fteSetupCoordination -coordinationQMgr QMCORD -f`
 
+Please note: As the required objects in coordination queue manager, QMCORD, have already been created, there is no need to again run the mqsc file created in the above step against the coordination queue manager.
+
 Setup the commands queue manager for agent.
 
 `fteSetupCommands -p QMCORD -connectionQMgr QMSRC -f`
