@@ -10,7 +10,19 @@ Apart from agent queue managers, there are two other queue managers in the netwo
 
 In a typical MFT setup, agents connect to their own queue manager, either in server bindings or client bindings mode. Due to security concerns/constraints, agents do not directly connect to the coordination queue manager. Agents are allowed connect to the coordination queue manager via their agent queue manager. The communication between agent queue managers and the coordination queue manager will often be trusted and secure. In fact the only time when agents directly connect to coordination queue manager if the coordination queue manager also happens to be one of the agent queue managers.
 
-In this document we describe how to setup a Hub & Spoke style of IBM MFT network where the coordination queue manager acts as Hub and agent queue managers act as Spokes. The following picture describes the architecture of the setup.
+In this document we describe how to setup a Hub & Spoke style of IBM MFT network where the coordination queue manager acts as Hub and agent queue managers act as Spokes. The picture above describes the architecture of the setup.
 
 The setup uses three machines with machine 1 hosting coordination queue manager while the other two machines host agent queue managers. All machines have installed MQ v8.0.0.2.
+
+## Setup queue manager topolgy
+In this setup there are three queue managers:
+QMCORD - The coordination queue manager on machine 1
+QMSRC  - Agent queue manager on machine 2
+QMDEST - Agent queue manager on machine 3
+
+The agent queue managers also act as command queue managers.
+
+### Create queue managers
+
+
 
