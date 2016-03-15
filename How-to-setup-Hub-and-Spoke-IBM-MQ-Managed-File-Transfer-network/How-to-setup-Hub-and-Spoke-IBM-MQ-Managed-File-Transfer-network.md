@@ -124,31 +124,20 @@ On machine 1 start MQSC console again
 `runmqsc QMCORD`
 
 and issue the following commands
-
 `START CHANNEL(QMCORD_TO_QMDEST)`
-
 `START CHANNEL(QMCORD_TO_QMSRC)`
-
 `END`
 
 On machine 2 start MQSC console again
-
 `runmqsc QMSRC`
-
 and issue the following commands
-
-START CHANNEL(QMSRC_TO_QMCORD)
-
+`START CHANNEL(QMSRC_TO_QMCORD)`
 `END`
 
 On machine 3 start MQSC console again
-
 `runmqsc QMDEST`
-
 and issue the following commands
-
-START CHANNEL(QMDEST_TO_QMCORD)
-
+`START CHANNEL(QMDEST_TO_QMCORD)`
 `END`
 
 
