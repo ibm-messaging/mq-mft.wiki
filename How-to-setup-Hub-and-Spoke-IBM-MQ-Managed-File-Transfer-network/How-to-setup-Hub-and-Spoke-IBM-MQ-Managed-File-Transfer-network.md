@@ -124,21 +124,85 @@ On machine 1 start MQSC console again
 `runmqsc QMCORD`
 
 and issue the following commands
+
 `START CHANNEL(QMCORD_TO_QMDEST)`
+
 `START CHANNEL(QMCORD_TO_QMSRC)`
+
 `END`
 
 On machine 2 start MQSC console again
+
 `runmqsc QMSRC`
+
 and issue the following commands
+
 `START CHANNEL(QMSRC_TO_QMCORD)`
+
 `END`
 
 On machine 3 start MQSC console again
+
 `runmqsc QMDEST`
+
 and issue the following commands
+
 `START CHANNEL(QMDEST_TO_QMCORD)`
+
 `END`
+
+#### Setup IBM MQ Managed File Transfer
+
+This ends the IBM MQ Queue Manager network setup. Now it's time to setup IBM MQ Managed File Transfer. As described above `QMCORD` will be coordination queue manager and `MQSRC` and `QMDEST` will be agent queue managers as well as command queue managers.
+
+##### Setup QMCORD as coordination queue manager.
+
+Run the following command on machine 1
+
+`fteSetupCoordination -coordinationQMgr QMCORD -f`
+
+`runmqsc QMCORD < C:\ProgramData\IBM\MQ\mqft\config\QMCORD\QMCORD.mqsc`
+
+##### Setup QMSRC as agent queue manager and commands queue manager
+
+The agent on machine 2 needs to know the coordination queue manager. So run the following command to create required setup on machine 2. 
+
+`fteSetupCoordination -coordinationQMgr QMCORD -f`
+
+Setup the commands queue manager for agent.
+
+`fteSetupCommands -p QMCORD -connectionQMgr QMSRC -f`
+
+Create an agent, `SRC_AGENT` on machine 2
+
+`fteCreateAgent -p QMCORD -agentName SRC_AGENT -agentQMgr QMSRC -f`
+
+`runmqsc QMSRC < C:\ProgramData\IBM\MQ\mqft\config\QMCORD\agents\SRC_AGENT\SRC_AGENT_create.mqsc`
+
+##### Setup QMDEST as another agent queue manager and commands queue manager
+
+`fteSetupCoordination -coordinationQMgr QMCORD -f`
+
+`fteSetupCommands -p QMCORD -connectionQMgr QMDEST -f`
+
+Create an agent, `DEST_AGENT` on machine 3
+
+`fteCreateAgent -p QMCORD -agentName DEST_AGENT -agentQMgr QMDEST -f`
+
+`runmqsc QMDEST < C:\ProgramData\IBM\MQ\mqft\config\QMCORD\agents\DEST_AGENT\DEST_AGENT_create.mqsc`
+
+This ends the setting up of queue manager topology and agents.
+
+### Test the setup
+
+Test the setup by initiating file transfer.
+
+`fteCreateTransfer -sa SRC_AGENT -sm QMSRC -da DEST_AGENT -dm QMDEST -de overwrite -df "c:\temp\destfile.txt" "C:\temp\sourcefile.txt"`
+
+
+
+
+
 
 
 
