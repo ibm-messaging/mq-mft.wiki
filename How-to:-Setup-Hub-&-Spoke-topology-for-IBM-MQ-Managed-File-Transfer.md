@@ -10,3 +10,5 @@ In a typical MFT setup, agents connect to their own queue manager, either in ser
 
 In this document we describe how to setup a Hub & Spoke style of IBM MFT network where the coordination queue manager acts as Hub and agent queue managers act as Spokes. The following picture describes the architecture of the setup.
 
+The setup uses three machines with machine 1 hosting coordination queue manager while the other two machines host agent queue managers. All machines have installed MQ v8.0.0.2.
+
