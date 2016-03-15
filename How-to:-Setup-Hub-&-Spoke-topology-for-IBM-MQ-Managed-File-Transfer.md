@@ -1,0 +1,1 @@
+This document describes steps required for Hub & Spoke topology for Managed File Transfer
