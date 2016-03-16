@@ -54,27 +54,35 @@ On machine 1 run MQSC console.
 Issue following commands in MQSC console
 
 Define a TCP listener
+
 `DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1414)`
 
 Start the listener
+
 `START LISTENER(TCP_LISTENER)`
 
 Define a transmit queue to be used by sender channel to QMSRC queue manager
+
 `DEF QL(XMITQ_QMSRC) USAGE(XMITQ)`
 
 Define a transmit queue to be used by sender channel to QMDEST queue manager
+
 `DEF QL(XMITQ_QMDEST) USAGE(XMITQ)`
 
 Define sender channel to QMSRC queue manager
+
 `DEF CHANNEL(QMCORD_TO_QMSRC) CHLTYPE(SDR) CONNAME('localhost(1415)') XMITQ(XMITQ_QMSRC) REPLACE`
 
 Define receiver channel for QMSRC queue manager
+
 `DEF CHANNEL(QMSRC_TO_QMCORD) CHLTYPE(RCVR) REPLACE`
 
 Define sender channel to QMDEST queue manager
+
 `DEF CHANNEL(QMCORD_TO_QMDEST) CHLTYPE(SDR) CONNAME('localhost(1416)') XMITQ(XMITQ_QMDEST) REPLACE`
 
 Define receiver channel for QMDEST queue manager
+
 `DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(RCVR) REPLACE`
 
 `END`
@@ -88,21 +96,27 @@ On machine 2 start MQSC console
 Issue the following commands in MQSC console
 
 Define a TCP listener
+
 `DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1415)`
 
 Start the listener
+
 `START LISTENER(TCP_LISTENER)`
 
 Define a transmit queue for use by sender channel to QMCORD queue manager
+
 `DEF QL(QMCORD) USAGE(XMITQ)`
 
 Define a sender channel to QMCORD queue manager
+
 `DEF CHANNEL(QMSRC_TO_QMCORD) CHLTYPE(SDR) CONNAME('localhost(1414)') XMITQ(QMCORD) REPLACE`
 
 Define a receiver channel for QMCORD queue manager
+
 `DEF CHANNEL(QMCORD_TO_QMSRC) CHLTYPE(RCVR) REPLACE`
 
 Define Queue manager alias for QMDEST queue manager with communication routed through the QMCORD transmit queue. 
+
 `DEFINE QR(QMDEST) RQMNAME(QMDEST) XMITQ(QMCORD) REPLACE`
 
 `END`
@@ -116,21 +130,27 @@ On machine 3 start MQSC console
 Issue the following commands in MQSC console
 
 Define a TCP listener
+
 `DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1416)`
 
 Start the listener
+
 `START LISTENER(TCP_LISTENER)`
 
 Define a transmit queue for use by sender channel to QMCORD queue manager
+
 `DEF QL(QMCORD) USAGE(XMITQ)`
 
 Define a sender channel to QMCORD queue manager
+
 `DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(SDR) CONNAME('localhost(1414)') XMITQ(QMCORD) REPLACE`
 
 Define a receiver channel for QMCORD queue manager
+
 `DEF CHANNEL(QMCORD_TO_QMDEST) CHLTYPE(RCVR) REPLACE`
 
 Define Queue manager alias for QMDEST queue manager with communication routed through the QMCORD transmit queue. 
+
 `DEFINE QR(QMSRC) RQMNAME(QMSRC) XMITQ(QMCORD) REPLACE`
 
 `END`
