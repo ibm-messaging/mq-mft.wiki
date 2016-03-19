@@ -14,7 +14,7 @@ In this document we describe how to setup a Hub & Spoke style of IBM MFT network
 
 The setup uses three machines with machine 1 hosting coordination queue manager while the other two machines host agent queue managers. All machines have installed MQ v8.0.0.2.
 
-## Setup queue manager topolgy
+## Setup queue manager topology
 In this setup there are three queue managers:
 
 QMCORD - The coordination queue manager on machine 1
