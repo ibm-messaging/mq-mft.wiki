@@ -85,6 +85,8 @@ Define receiver channel for QMDEST queue manager
 
 `DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(RCVR) REPLACE`
 
+Close MQSC console
+
 `END`
 
 #### Configure QMSRC
@@ -118,6 +120,8 @@ Define a receiver channel for QMCORD queue manager
 Define Queue manager alias for QMDEST queue manager with communication routed through the QMCORD transmit queue. 
 
 `DEFINE QR(QMDEST) RQMNAME(QMDEST) XMITQ(QMCORD) REPLACE`
+
+Close MQSC console
 
 `END`
 
@@ -153,6 +157,8 @@ Define Queue manager alias for QMDEST queue manager with communication routed th
 
 `DEFINE QR(QMSRC) RQMNAME(QMSRC) XMITQ(QMCORD) REPLACE`
 
+Close MQSC console
+
 `END`
 
 #### Start queue manager channels
@@ -169,6 +175,8 @@ and issue the following commands
 
 `START CHANNEL(QMCORD_TO_QMSRC)`
 
+Close MQSC console
+
 `END`
 
 On machine 2 start MQSC console again
@@ -179,6 +187,8 @@ and issue the following commands
 
 `START CHANNEL(QMSRC_TO_QMCORD)`
 
+Close MQSC console
+
 `END`
 
 On machine 3 start MQSC console again
@@ -188,6 +198,8 @@ On machine 3 start MQSC console again
 and issue the following commands
 
 `START CHANNEL(QMDEST_TO_QMCORD)`
+
+Close MQSC console
 
 `END`
 
@@ -207,13 +219,13 @@ Run the following command on machine 1
 
 ##### Setup QMSRC as agent queue manager and commands queue manager
 
-The agent on machine 2 needs to know the coordination queue manager. So run the following command to create required setup on machine 2. 
+The agent on machine 2 needs to know the coordination queue manager details. So run the following command to create required setup on machine 2. 
 
 `fteSetupCoordination -coordinationQMgr QMCORD -f`
 
-Please note: As the required objects in coordination queue manager, QMCORD, have already been created, there is no need to again run the mqsc file created in the above step against the coordination queue manager.
+Please note: As the required objects in coordination queue manager, QMCORD, have already been created on machine 1, there is no need to again run the mqsc file created in the above step against the coordination queue manager.
 
-Setup the commands queue manager for agent.
+Setup the commands queue manager for agent. In this setup agent queue manager doubles up as commands queue manager.
 
 `fteSetupCommands -p QMCORD -connectionQMgr QMSRC -f`
 
@@ -223,9 +235,18 @@ Create an agent, `SRC_AGENT` on machine 2
 
 `runmqsc QMSRC < C:\ProgramData\IBM\MQ\mqft\config\QMCORD\agents\SRC_AGENT\SRC_AGENT_create.mqsc`
 
+Start the agent
+
+`fteStartAgent SRC_AGENT`
+
+
 ##### Setup QMDEST as another agent queue manager and commands queue manager
 
+The agent on machine 3 needs to know the coordination queue manager details. So run the following command to create required setup on machine 3. 
+
 `fteSetupCoordination -coordinationQMgr QMCORD -f`
+
+Setup the commands queue manager for agent. In this setup agent queue manager doubles up as commands queue manager.
 
 `fteSetupCommands -p QMCORD -connectionQMgr QMDEST -f`
 
@@ -235,20 +256,15 @@ Create an agent, `DEST_AGENT` on machine 3
 
 `runmqsc QMDEST < C:\ProgramData\IBM\MQ\mqft\config\QMCORD\agents\DEST_AGENT\DEST_AGENT_create.mqsc`
 
+Start the agent
+
+`fteStartAgent DEST_AGENT`
+
 This ends the setting up of queue manager topology and agents.
 
 #### Test the setup
 
-Test the setup by initiating file transfer by running the following command on machine 2. Check if the `destfile` is created on machine 3.
+With all the setup done, now test the setup by initiating a file transfer. On machine 2, create a text file called `sourcefile.txt` in `c:\temp` directory and run the below command. Verify if the `destfile` is created on machine 3.
 
 `fteCreateTransfer -sa SRC_AGENT -sm QMSRC -da DEST_AGENT -dm QMDEST -de overwrite -df "c:\temp\destfile.txt" "C:\temp\sourcefile.txt"`
-
-
-
-
-
-
-
-
-
 
