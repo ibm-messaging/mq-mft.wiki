@@ -35,7 +35,7 @@ The above command runs the PowerShell script that takes three parameters where:
 
 %3 - Parameter 3: Name of the archive file.
 
-The complete command file [are here](docs/ps.cmd)
+The complete contents of command file [are here](docs/ps.cmd)
 ###Step 2: - .NET Framework version pre-requisite
 The PowerShell script to archive files uses `System.IO.Compression.FileSystem` .NET assembly to archive the files. This assembly is available from .NET Framework version 4.5. Hence the machine where the source agent runs must have the Microsoft .NET Framework version 4.5 or higher installed. This article assumes .NET Framework version 4.5 is installed on the machine.
 
