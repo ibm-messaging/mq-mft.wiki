@@ -1,0 +1,37 @@
+<?xml version ="1.0" encoding="UTF-8"?>
+<project xmlns:fte="antlib:com.ibm.wmqfte.ant.taskdefs" default="complete">
+	<!-- Initialise variables -->
+	<target name="init">
+		<!-- Source agent name is SRC_AGENT and agent queue manager is MFTDEMO -->	    
+		<property name="src" value="SRC_AGENT@MFTDEMO" />
+		<!-- Destination agent name is DST_AGENT and agent queue manager is MFTDEMO -->	    
+		<property name="dst" value="DST_AGENT@MFTDEMO" />
+		<!-- Directory containing file to be transferred -->	    
+		<property name="src.file" value="C:/MFT/MFTSRCFOLDER/*.*" />
+		<!-- Source agent name is SRC_AGENT and agent queue manager is MFTDEMO -->	    
+		<property name="src.dir" value="C:/MFT/MFTSRCFOLDER"/>
+		<!-- Name of the destination directory where transffed files will be placed -->	    
+		<property name="dst.dir" value="C:/MFT/MFTDESTFOLDER/ANT/" />
+		<!-- Name of the directory where archive will be created -->	    
+		<property name="archive.dir" value="C:/MFT/MFTARCHIVE/" />		
+		<!-- Name of the archive -->
+		<property name="archive.name" value="archived.zip" />	
+		<fte:uuid property ="job.name" length="8" prefix="copyjob#" />
+	</target>
+	
+	<!-- Do transfer and then archive the files at source agent -->
+	<target name="Transfer_Archive" depends="init">
+		<fte:filecopy cmdqm="MFTDEMO" src="${src}" dst="${dst}" recoverytimeout="10" rcproperty="copy.rc">
+			<fte:postsrc command="ps.cmd" successrc="0">
+               <fte:arg value="${src.dir}"/>
+               <fte:arg value="${archive.dir}"/>
+               <fte:arg value="${archive.name}"/>			   
+            </fte:postsrc>		
+			<fte:filespec srcfilespec="${src.file}" dstdir="${dst.dir}" overwrite="true" />
+		</fte:filecopy>		
+	</target>
+	  
+  <!-- Execute all steps  -->
+  <target name="complete" depends="Transfer_Archive"/>
+	
+</project>
