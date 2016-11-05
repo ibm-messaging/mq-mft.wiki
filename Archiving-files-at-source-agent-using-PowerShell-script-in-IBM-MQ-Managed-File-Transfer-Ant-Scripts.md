@@ -15,7 +15,7 @@ Ant scripts are basically XML documents having one or more targets to perform an
 
 MFT provides a task, _fte:call_ to execute an external script or a program. The agent runs a script or program and returns the outcome of the execution. The commands to call must be accessible to the agent.
 
-This article describes steps required to run a PowerShell script to archive files as part of a file transfer request. As PowerShell scripts can be run only on Windows platform, this article is applicable to Windows only.
+This article describes steps required to run a PowerShell script to archive files as part of a file transfer request as postsrc task. As PowerShell scripts can be run only on Windows platform, this article is applicable to Windows only.
 
 MFT Agent uses the CreateProcess Windows API to run an executable. As CreateProcess API can run only executables, it can not execute a PowerShell script directly. An alternative method is required to run the PowerShell script by an MFT Agent. A simple batch file containing the PowerShell script can be used for this purpose. 
 
@@ -25,7 +25,7 @@ The rest of the article describes the steps for setting up
 
 The first steps is to create a batch file containing the PowerShell command and associated script. 
 
-`Powershell -executionpolicy bypass -File C:\MFT\archive.ps1 %1 %2 %3`
+`Powershell -executionpolicy bypass -File archive.ps1 %1 %2 %3`
 
 The above command runs the PowerShell script that takes three parameters where:
 
@@ -39,7 +39,7 @@ The above command runs the PowerShell script that takes three parameters where:
 The PowerShell script to archive files uses `System.IO.Compression.FileSystem` .NET assembly to archive the files. This assembly is available from .NET Framework version 4.5. Hence the machine where the source agent runs must have the Microsoft .NET Framework version 4.5 or higher installed. This article assumes .NET Framework version 4.5 is installed on the machine.
 
 ###Step 3: Enable PowerShell to use .NET Framework 4.5
-PowerShell by default uses Microsoft .NET Framework 2.0. As the `System.IO.Compression.FileSystem` is available from .NET Framework v4.5, the PowerShell command must be enabled to use .NET Framework 4.5. This can be done by modifying/creating a application configuration (app.config) file, `PowerShell.exe.config` and adding '`supportedRuntime' attribute. The `PowerShell.exe.config` file must placed in the same folder as PowerShell executable. Full contents of the file are provided here.
+PowerShell by default uses Microsoft .NET Framework 2.0. As the `System.IO.Compression.FileSystem` is available from .NET Framework v4.5, the PowerShell command must be enabled to use .NET Framework 4.5. This can be done by modifying/creating a application configuration (app.config) file, `PowerShell.exe.config` and adding '`supportedRuntime' attribute. The `PowerShell.exe.config` file must placed in the same folder as PowerShell executable, typically in C:\Windows\SysWOW64\WindowsPowerShell\v1.0 directory. Full contents of the file are provided here.
 
 ###Step 4: Create PowerShell script to archive files.
 Next step is to create a PowerShell script that archives the source files. The script provided by this article takes three parameters as described above in step #1. Full contents of the script are here.
