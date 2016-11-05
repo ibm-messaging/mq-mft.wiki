@@ -19,7 +19,7 @@ This article describes steps required to run a PowerShell script to archive file
 
 MFT Agent uses the CreateProcess Windows API to run an executable. As CreateProcess API can run only executables, it can not execute a PowerShell script directly. An alternative method is required to run the PowerShell script by an MFT Agent. A simple batch file containing the PowerShell script can be used for this purpose. 
 
-The rest of the article describes the steps for setting up 
+The rest of the article describes the steps for running PowerShell script through an MFT Ant Script. This article assumes that required MFT infrastructure with a source and destination agent has been setup.
 
 ### Step 1: Batch file creation
 
