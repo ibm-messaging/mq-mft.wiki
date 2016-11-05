@@ -35,18 +35,18 @@ The above command runs the PowerShell script that takes three parameters where:
 
 %3 - Parameter 3: Name of the archive file.
 
-The complete command file is here:[a relative link](ps.cmd)
+The complete command file is [a here](ps.cmd)
 ###Step 2: - .NET Framework version pre-requisite
 The PowerShell script to archive files uses `System.IO.Compression.FileSystem` .NET assembly to archive the files. This assembly is available from .NET Framework version 4.5. Hence the machine where the source agent runs must have the Microsoft .NET Framework version 4.5 or higher installed. This article assumes .NET Framework version 4.5 is installed on the machine.
 
 ###Step 3: Enable PowerShell to use .NET Framework 4.5
-PowerShell by default uses Microsoft .NET Framework 2.0. As the `System.IO.Compression.FileSystem` is available from .NET Framework v4.5, the PowerShell command must be enabled to use .NET Framework 4.5. This can be done by modifying/creating a application configuration (app.config) file, `PowerShell.exe.config` and adding '`supportedRuntime' attribute. The `PowerShell.exe.config` file must placed in the same folder as PowerShell executable, typically in C:\Windows\SysWOW64\WindowsPowerShell\v1.0 directory. Full contents of the file are provided here.[a relative link](powershell.exe.config)
+PowerShell by default uses Microsoft .NET Framework 2.0. As the `System.IO.Compression.FileSystem` is available from .NET Framework v4.5, the PowerShell command must be enabled to use .NET Framework 4.5. This can be done by modifying/creating a application configuration (app.config) file, `PowerShell.exe.config` and adding '`supportedRuntime' attribute. The `PowerShell.exe.config` file must placed in the same folder as PowerShell executable, typically in C:\Windows\SysWOW64\WindowsPowerShell\v1.0 directory. Full contents of the file are provided [a here.](powershell.exe.config)
 
 ###Step 4: Create PowerShell script to archive files.
-Next step is to create a PowerShell script that archives the source files. The script provided by this article takes three parameters as described above in step #1. Full contents of the script are here.[a relative link](archive.ps1)
+Next step is to create a PowerShell script that archives the source files. The script provided by this article takes three parameters as described above in step #1. Full contents of the script are [a here.](archive.ps1)
 
 ###Step 5: Create MFT Ant script.
-Next step is to create a MFT Script to initiate the file transfer and then archive the files at source agent. The full contents of the MFT Ant script are here.[a relative link](archive.xml)
+Next step is to create a MFT Script to initiate the file transfer and then archive the files at source agent. The full contents of the MFT Ant script are [a here.](archive.xml)
 
 ###Step 6: Submit transfer request
 Next step is to run the Ant script using `fteAnt` command.
