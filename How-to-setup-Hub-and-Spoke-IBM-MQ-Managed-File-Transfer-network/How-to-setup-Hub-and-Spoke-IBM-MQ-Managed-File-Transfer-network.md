@@ -53,6 +53,10 @@ On machine 1 run MQSC console.
 
 Issue following commands in MQSC console
 
+Setup a dead letter queue for the queue manager.
+
+`ALTER QMGR DEADQ(SYSTEM.DEAD.LETTER.QUEUE)`
+
 Define a TCP listener
 
 `DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1414)`
@@ -63,11 +67,11 @@ Start the listener
 
 Define a transmit queue to be used by sender channel to QMSRC queue manager
 
-`DEF QL(XMITQ_QMSRC) USAGE(XMITQ)`
+`DEF QL(QMSRC) USAGE(XMITQ)`
 
 Define a transmit queue to be used by sender channel to QMDEST queue manager
 
-`DEF QL(XMITQ_QMDEST) USAGE(XMITQ)`
+`DEF QL(QMDEST) USAGE(XMITQ)`
 
 Define sender channel to QMSRC queue manager
 
@@ -96,6 +100,10 @@ On machine 2 start MQSC console
 `runmqsc QMCSRC`
 
 Issue the following commands in MQSC console
+
+Setup a dead letter queue for the queue manager.
+
+`ALTER QMGR DEADQ(SYSTEM.DEAD.LETTER.QUEUE)`
 
 Define a TCP listener
 
@@ -133,6 +141,10 @@ On machine 3 start MQSC console
 
 Issue the following commands in MQSC console
 
+Setup a dead letter queue for the queue manager.
+
+`ALTER QMGR DEADQ(SYSTEM.DEAD.LETTER.QUEUE)`
+
 Define a TCP listener
 
 `DEF LISTENER (TCP_LISTENER) TRPTYPE(TCP) CONTROL(QMGR) PORT(1416)`
@@ -153,7 +165,7 @@ Define a receiver channel for QMCORD queue manager
 
 `DEF CHANNEL(QMCORD_TO_QMDEST) CHLTYPE(RCVR) REPLACE`
 
-Define Queue manager alias for QMDEST queue manager with communication routed through the QMCORD transmit queue. 
+Define Queue manager alias for QMSRC queue manager with communication routed through the QMCORD transmit queue. 
 
 `DEFINE QR(QMSRC) RQMNAME(QMSRC) XMITQ(QMCORD) REPLACE`
 
@@ -237,7 +249,7 @@ Create an agent, `SRC_AGENT` on machine 2
 
 Start the agent
 
-`fteStartAgent SRC_AGENT`
+`fteStartAgent  -p QMCORD SRC_AGENT`
 
 
 ##### Setup QMDEST as another agent queue manager and commands queue manager
@@ -258,9 +270,13 @@ Create an agent, `DEST_AGENT` on machine 3
 
 Start the agent
 
-`fteStartAgent DEST_AGENT`
+`fteStartAgent -p QMCORD DEST_AGENT`
 
 This ends the setting up of queue manager topology and agents.
+
+Display the agent status.
+
+`fteStartAgent -p QMCORD DEST_AGENT`
 
 #### Test the setup
 
