@@ -75,7 +75,7 @@ Define a transmit queue to be used by sender channel to QMDEST queue manager
 
 Define sender channel to QMSRC queue manager
 
-`DEF CHANNEL(QMCORD_TO_QMSRC) CHLTYPE(SDR) CONNAME('localhost(1415)') XMITQ(QMSRC) REPLACE`
+`DEF CHANNEL(QMCORD_TO_QMSRC) CHLTYPE(SDR) CONNAME('qmsrcmc.mycomp.com(1415)') XMITQ(QMSRC) REPLACE`
 
 Define receiver channel for QMSRC queue manager
 
@@ -83,7 +83,7 @@ Define receiver channel for QMSRC queue manager
 
 Define sender channel to QMDEST queue manager
 
-`DEF CHANNEL(QMCORD_TO_QMDEST) CHLTYPE(SDR) CONNAME('localhost(1416)') XMITQ(QMDEST) REPLACE`
+`DEF CHANNEL(QMCORD_TO_QMDEST) CHLTYPE(SDR) CONNAME('qmdstmc.mycomp.com(1416)') XMITQ(QMDEST) REPLACE`
 
 Define receiver channel for QMDEST queue manager
 
@@ -117,9 +117,9 @@ Define a transmit queue for use by sender channel to QMCORD queue manager
 
 `DEF QL(QMCORD) USAGE(XMITQ)`
 
-Define a sender channel to QMCORD queue manager
+Define a sender channel to QMCORD queue manager [Remember to replace CONNAME with your values].
 
-`DEF CHANNEL(QMSRC_TO_QMCORD) CHLTYPE(SDR) CONNAME('localhost(1414)') XMITQ(QMCORD) REPLACE`
+`DEF CHANNEL(QMSRC_TO_QMCORD) CHLTYPE(SDR) CONNAME('qmcord.mycom.com(1414)') XMITQ(QMCORD) REPLACE`
 
 Define a receiver channel for QMCORD queue manager
 
@@ -157,9 +157,9 @@ Define a transmit queue for use by sender channel to QMCORD queue manager
 
 `DEF QL(QMCORD) USAGE(XMITQ)`
 
-Define a sender channel to QMCORD queue manager
+Define a sender channel to QMCORD queue manager [Remember to replace CONNAME with your values].
 
-`DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(SDR) CONNAME('localhost(1414)') XMITQ(QMCORD) REPLACE`
+`DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(SDR) CONNAME('qmcord.mycom.com(1414)') XMITQ(QMCORD) REPLACE`
 
 Define a receiver channel for QMCORD queue manager
 
