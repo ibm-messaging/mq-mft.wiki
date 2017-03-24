@@ -117,7 +117,7 @@ Define a transmit queue for use by sender channel to QMCORD queue manager
 
 `DEF QL(QMCORD) USAGE(XMITQ)`
 
-Define a sender channel to QMCORD queue manager [Remember to replace CONNAME with your values].
+Define a sender channel to QMCORD queue manager. Remember to replace CONNAME with your values.
 
 `DEF CHANNEL(QMSRC_TO_QMCORD) CHLTYPE(SDR) CONNAME('qmcord.mycom.com(1414)') XMITQ(QMCORD) REPLACE`
 
@@ -157,7 +157,7 @@ Define a transmit queue for use by sender channel to QMCORD queue manager
 
 `DEF QL(QMCORD) USAGE(XMITQ)`
 
-Define a sender channel to QMCORD queue manager [Remember to replace CONNAME with your values].
+Define a sender channel to QMCORD queue manager. Remember to replace CONNAME with your values.
 
 `DEF CHANNEL(QMDEST_TO_QMCORD) CHLTYPE(SDR) CONNAME('qmcord.mycom.com(1414)') XMITQ(QMCORD) REPLACE`
 
