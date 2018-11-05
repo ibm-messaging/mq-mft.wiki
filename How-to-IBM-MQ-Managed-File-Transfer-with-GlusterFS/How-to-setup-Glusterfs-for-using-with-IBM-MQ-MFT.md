@@ -132,6 +132,7 @@ Now test it by
 The output would be something like:
 	
 `Filesystem                             Size  Used Avail Use% Mounted on`
+
 `glusterfsn1.xx.ibm.com:/mftreplicated  116G  2.3G  114G   2% /mnt/replica`
 
 This completes the GlusterFS client setup. Now it’s time to setup MQ and MFT Agents. 
@@ -150,21 +151,21 @@ This completes the GlusterFS client setup. Now it’s time to setup MQ and MFT A
 
 3)Run the following to setup a listener, server connection channel and channel authentication for user ‘mftuser.
 
-`DEF LISTENER('MFT_LISTENER') TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
+`DEF LISTENER('MFT_LISTENER') TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)`
 
-START LISTENER(MFT_LISTENER)
+`START LISTENER(MFT_LISTENER)`
 
-DEF CHANNEL('MFT_CHANNEL') CHLTYPE (SVRCONN)
+`DEF CHANNEL('MFT_CHANNEL') CHLTYPE (SVRCONN)`
 
-ALTER AUTHINFO (SYSTEM.DEFAULT.AUTHINFO.IDPWOS) AUTHTYPE (IDPWOS) ADOPTCTX(YES)
+`ALTER AUTHINFO (SYSTEM.DEFAULT.AUTHINFO.IDPWOS) AUTHTYPE (IDPWOS) ADOPTCTX(YES)`
 
-SET CHLAUTH('MFT_CHANNEL') TYPE(USERMAP) CLNTUSER(mftuser) USERSRC(CHANNEL) ACTION(ADD)
+`SET CHLAUTH('MFT_CHANNEL') TYPE(USERMAP) CLNTUSER(mftuser) USERSRC(CHANNEL) ACTION(ADD)`
 
-REFRESH SECURITY TYPE(AUTHSERV)
+`REFRESH SECURITY TYPE(AUTHSERV)`
 
-REFRESH SECURITY TYPE(CONNAUTH)
+`REFRESH SECURITY TYPE(CONNAUTH)`
 
-END`
+`END`
 
 Queue manager setup is complete now. Next setup MFT agents.  
 
@@ -175,33 +176,34 @@ We will one agent called AG_WIN on the same Windows box as the queue manager and
 First download the following MFT Redistributable packages
 
 `9.1.0.0-IBM-MQFA-Redist-Win64 on to Windows box`
+
 `9.1.0.0-IBM-MQFA-Redist-LinuxX64 onto Linux box.`
 
 ### Setting up agent on Windows box
 
-1)On Windows box unzip the 9.1.0.0-IBM-MQFA-Redist-Win64 to a directory using 7-zip or any other extraction tool. We will unzip the package to C:\MFTREDIST.
+1) On Windows box unzip the 9.1.0.0-IBM-MQFA-Redist-Win64 to a directory using 7-zip or any other extraction tool. We will unzip the package to C:\MFTREDIST.
 
-2)Once unzipped, the C:\MFTREDIST will have all the required binaries and other files of MFT. Open a command shell and change directory to C:\MFTREDIST.
+2) Once unzipped, the C:\MFTREDIST will have all the required binaries and other files of MFT. Open a command shell and change directory to C:\MFTREDIST.
 
 `cd C:\MFTREDIST\bin`
 
-3)Create a data directory for storing MFT configuration and log files.
+3) Create a data directory for storing MFT configuration and log files.
 
 `md C:\MFTADATA`
 
-4)Setup the environment for MFT by running
+4) Setup the environment for MFT by running
 
 `fteCreateEnvironment –d C:\MFTDATA`
 
-5)Setup coordination queue manager configuration
+5) Setup coordination queue manager configuration
 
 `fteSetupCoordination -coordinationQMgr QMALL -coordinationQMgrHost qmwin.xx.ibm.com -coordinationQMgrPort 1414 -coordinationQMgrChannel MFT_CHANNEL`
 
-6)Setup commands configuration
+6) Setup commands configuration
 
 `fteSetupCommands -p QM_ALL -connectionQMgrHost qmwin.xx.ibm.com -connectionQMgrPort 1414 -connectionQMgrChannel MFT_CHANNEL -connectionQMgr QM_ALL –f`
 
-7)At this point MQMFTCredentials.xml file must be created in user’s home directory as the agent will be configured to connect in clients mode. Create the file with following contents:
+7) At this point MQMFTCredentials.xml file must be created in user’s home directory as the agent will be configured to connect in clients mode. Create the file with following contents:
 
 `<?xml version="1.0" encoding="UTF-8"?>
 <tns:mqmftCredentials xmlns:tns="http://wmqfte.ibm.com/MQMFTCredentials" 
@@ -212,21 +214,21 @@ First download the following MFT Redistributable packages
 
 `Note: Replace the value of attribute user with your logged in user name.`
 
-8)Setup agent
+8) Setup agent AG_WIN
 
 `fteCreateAgent -p QM_ALL -agentQMgrHost qmwin.xx.ibm.com -agentQMgrPort 1414 -agentQMgrChannel MFT_CHANNEL -agentName AG_WIN -agentQMgr QM_ALL –f`
 
-9)Start the agent
+9) Start the agent
 
 `fteStartAgent AG_WIN`
 
-10)Verify the status of agent by running
+10) Verify the status of agent by running
 
 `fteListAgents`
 
 ### Setting up agent on Linux box
 
-1)Untar the 9.1.0.0-IBM-MQFA-Redist-LinuxX64 package to directory
+1) Untar the 9.1.0.0-IBM-MQFA-Redist-LinuxX64 package to directory
 
 `mkdir /MFTREDIST`
 
@@ -234,27 +236,27 @@ First download the following MFT Redistributable packages
 
 `gunzip 9.1.0.0-IBM-MQFA-Redist-LinuxX64.tar.gz`
 
-2)Once unzipped, the /MFTREDIST will have all the required binaries and other files of MFT. Open a command shell and change directory to /MFTREDIST.
+2) Once unzipped, the /MFTREDIST will have all the required binaries and other files of MFT. Open a command shell and change directory to /MFTREDIST.
 
 `cd /MFTREDIST/bin`
 
-3)Create a data directory for storing MFT configuration and log files.
+3) Create a data directory for storing MFT configuration and log files.
 
 `mkdir /MFTADATA`
 
-4)Setup the environment for MFT by running
+4) Setup the environment for MFT by running
 
 `fteCreateEnvironment –d /MFTDATA`
 
-5)Setup coordination queue manager configuration
+5) Setup coordination queue manager configuration
 
 `fteSetupCoordination -coordinationQMgr QMALL -coordinationQMgrHost qmwin.xx.ibm.com -coordinationQMgrPort 1414 -coordinationQMgrChannel MFT_CHANNEL`
 
-6)Setup commands configuration
+6) Setup commands configuration
 
 `fteSetupCommands -p QM_ALL -connectionQMgrHost qmwin.xx.ibm.com -connectionQMgrPort 1414 -connectionQMgrChannel MFT_CHANNEL -connectionQMgr QM_ALL –f`
 
-7)At this point `MQMFTCredentials.xml` file must be created in user’s home directory as the agent will be configured to connect in clients mode. Create the file with following contents:
+7) At this point `MQMFTCredentials.xml` file must be created in user’s home directory as the agent will be configured to connect in clients mode. Create the file with following contents:
 
 `<?xml version="1.0" encoding="UTF-8"?>
 <tns:mqmftCredentials xmlns:tns="http://wmqfte.ibm.com/MQMFTCredentials" 
@@ -265,15 +267,15 @@ First download the following MFT Redistributable packages
 
 `Note: Replace the value of attribute user with your logged in user name.`
 
-8)Create agent AG_GLUS
+8) Create agent AG_GLUS
 
 `fteCreateAgent -p QM_ALL -agentQMgrHost qmwin.xx.ibm.com -agentQMgrPort 1414 -agentQMgrChannel MFT_CHANNEL -agentName AG_GLUS -agentQMgr QM_ALL –f`
 
-9)Start the agent
+9) Start the agent
 
 `fteStartAgent AG_GLUS`
 
-10)Verify the status of agent by running
+10) Verify the status of agent by running
 
 `fteListAgents`
 
