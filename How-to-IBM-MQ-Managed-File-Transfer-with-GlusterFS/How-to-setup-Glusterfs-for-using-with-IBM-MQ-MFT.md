@@ -25,29 +25,29 @@ The first part of the setup is to install and configure GlusterFS on two nodes. 
 
 Setup on glusterfsn1:
 
-1)Login to glusterfsn1 using SSH.
+1) Login to glusterfsn1 using SSH.
 
-2)Install python software properties using:
+2) Install python software properties using:
 
 `apt-get install python-software-properties`
 
-3)Download GlusterFS 5
+3) Download GlusterFS 5
 
 `add-apt-repository ppa:gluster/glusterfs-5`
 
-4)Do an update
+4) Do an update
 
 `apt-get update`
 
-5)Now install GlusterFS
+5) Now install GlusterFS
 
 `apt-get install glusterfs-server`
 
- Repeat the above steps on second node, glusterfsn2.
- 
-Now test the GlusterFS server.
+Repeat the above steps on second node glusterfsn2.
 
-6)Run the following on glusterfsn1
+#### Test the GlusterFS server.
+
+6) Run the following on glusterfsn1
 
 `gluster peer probe glusterfsn2.xx.ibm.com`
 
@@ -55,33 +55,33 @@ The response should be:
 
 `Probe successful.`
 
-7)Check for peers by running on glusterfsn1
+7) Check for peers by running on glusterfsn1
 
 `gluster peer status`
 
 The response would be something like
 
-`Number of Peers: 1
+`Number of Peers: 1`
 
-Hostname: glusterfsn2.xx.ibm.com
+`Hostname: glusterfsn2.xx.ibm.com`
 
-Uuid: 0f3aa4f4-f9dd-4cd2-a7a5-126606fbab33 
+`Uuid: 0f3aa4f4-f9dd-4cd2-a7a5-126606fbab33 `
 
-State: Peer in Cluster (Connected)`
+`State: Peer in Cluster (Connected)`
 
 The same command can be run on glusterfsn2 node as well to test the peer status. 
 
 Next we create directories on both GlusterFS servers. These will be used as mounting volumes on third node. As mentioned earlier we use Replicated type content distribution.
 
-8)Run the following on glusterfsn1. The command will create two directories `/mnt/mftrepl1` and `/mnt/mftrepl2`.
+8) Run the following on glusterfsn1. The command will create two directories `/mnt/mftrepl1` and `/mnt/mftrepl2`.
 
 `mkdir /mnt/mftrepl{1,2}`
 
-9)Run the following on glusterfsn2. The command will create two directories `/mnt/mftrepl3` and `/mnt/mftrepl4`.
+9) Run the following on glusterfsn2. The command will create two directories `/mnt/mftrepl3` and `/mnt/mftrepl4`.
 
 `mkdir /mnt/mftrepl{3,4}`
 
-10)Now create volumes for the directories created above. Run the following on glusterfsn1 node
+10) Now create volumes for the directories created above. Run the following on glusterfsn1 node
 
 `gluster volume create mftreplicated replica 4 transport tcp glusterfsn1.xx.ibm.com:/mnt/mftrepl1 glusterfsn2.xx.ibm.com:/mnt/mftrepl3 glusterfsn1.xx.ibm.com:/mnt/mftrepl2 glusterfsn2.xx.ibm.com:/mnt/mftrepl4 force`
 
@@ -89,7 +89,7 @@ The output of the command would be as below if the command succeeds
 
 `volume create: mftreplicated: success: please start the volume to access data`
 
-11)Now start the volume by running the following command on glusterfsn1.
+11) Now start the volume by running the following command on glusterfsn1.
 
 `gluster volume start replicated`
 
@@ -103,23 +103,23 @@ This completes the GlusterFS server setup.
 
 The following commands must be run on the third machine to mount GlusterFS volume. We will name the machine as glustermnt.xx.ibm.com
 
-1)Run the following command to install python.
+1) Run the following command to install python.
 
 `apt-get install python-software-properties`
 
-2)Run the following to download GlusterFS 5
+2) Run the following to download GlusterFS 5
 
 `add-apt-repository ppa:gluster/glusterfs-5`
 
-3)Do an update
+3) Do an update
 
 `apt-get update`
 
-4)Now install the GlusterFS client
+4) Now install the GlusterFS client
 
 `apt-get install glusterfs-client`
 
-5)Create a directory and mount the volume
+5) Create a directory and mount the volume
 
 `mkdir /mnt/replica`
 
@@ -131,8 +131,8 @@ Now test it by
 	
 The output would be something like:
 	
-`Filesystem                             Size  Used Avail Use% Mounted on
-glusterfsn1.xx.ibm.com:/mftreplicated  116G  2.3G  114G   2% /mnt/replica`
+`Filesystem                             Size  Used Avail Use% Mounted on`
+`glusterfsn1.xx.ibm.com:/mftreplicated  116G  2.3G  114G   2% /mnt/replica`
 
 This completes the GlusterFS client setup. Now it’s time to setup MQ and MFT Agents. 
 
@@ -151,12 +151,19 @@ This completes the GlusterFS client setup. Now it’s time to setup MQ and MFT A
 3)Run the following to setup a listener, server connection channel and channel authentication for user ‘mftuser.
 
 `DEF LISTENER('MFT_LISTENER') TRPTYPE(TCP) PORT(1414) CONTROL(QMGR)
+
 START LISTENER(MFT_LISTENER)
+
 DEF CHANNEL('MFT_CHANNEL') CHLTYPE (SVRCONN)
+
 ALTER AUTHINFO (SYSTEM.DEFAULT.AUTHINFO.IDPWOS) AUTHTYPE (IDPWOS) ADOPTCTX(YES)
+
 SET CHLAUTH('MFT_CHANNEL') TYPE(USERMAP) CLNTUSER(mftuser) USERSRC(CHANNEL) ACTION(ADD)
+
 REFRESH SECURITY TYPE(AUTHSERV)
+
 REFRESH SECURITY TYPE(CONNAUTH)
+
 END`
 
 Queue manager setup is complete now. Next setup MFT agents.  
@@ -283,6 +290,7 @@ Once the transfer completes verify that the file is present on both nodes of Glu
 `ls –l`
 
 The output on both nodes would be something like this:
+
 `-rw-r--r-- 2 root root 143689776 Nov  1 00:09 onebigfile.txt.`
 
 The output verifies the setup is completed successfully.
