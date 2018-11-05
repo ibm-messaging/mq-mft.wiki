@@ -281,6 +281,8 @@ First download the following MFT Redistributable packages
 
 The output should both AG_WIN and AG_GLUS in READY state
 
+### Test the setup
+
 Now test the setup by transferring a file from Windows box to GlusterFS and verify the file is present on GlusterFS servers.
 
 `fteCreateTransfer -rt -1 -sa AG_WIN -sm QM_ALL -da AGGLUS -dm QM_ALL -de overwrite -df "/mnt/replica/onebigfile.txt" C:\Temp\onebigfile.txt`
